@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Durga Puja</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+      text-align: center;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 30px 20px;
+      background: linear-gradient(90deg, #ff0066, #ff9933);
+      color: white;
+      font-size: 2.5em;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-shadow: 3px 3px 8px rgba(0,0,0,0.5);
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff, 0 0 20px gold; }
+      to { text-shadow: 0 0 20px #fff, 0 0 40px #ffcc00; }
+    }
+
+    .hero img {
+      max-width: 90%;
+      height: auto;
+      margin: 20px auto;
+      border-radius: 20px;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.5);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .content {
+      max-width: 850px;
+      margin: 20px auto;
+      padding: 25px;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .content h2 {
+      font-size: 2em;
+      color: #d40000;
+    }
+
+    .content p {
+      font-size: 1.1em;
+      line-height: 1.6;
+      margin-top: 15px;
+    }
+
+    input[type="text"] {
+      padding: 12px;
+      border: 2px solid #d40000;
+      border-radius: 30px;
+      width: 70%;
+      font-size: 1em;
+      outline: none;
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .greeting {
+      margin-top: 20px;
+      font-size: 1.3em;
+      font-weight: bold;
+      color: #d40000;
+      display: none;
+    }
+
+    footer {
+      margin-top: 30px;
+      padding: 15px;
+      background: linear-gradient(90deg, #ff0066, #ff9933);
+      color: white;
+      font-size: 1em;
+    }
+
+    .btn {
+      margin: 8px;
+      padding: 10px 20px;
+      border: 2px solid #d40000;
+      border-radius: 25px;
+      background: white;
+      color: #d40000;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #d40000;
+      color: white;
+    }
+
+    /* Fireworks Canvas */
+    #fireworks {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworks"></canvas>
+
+  <header>
+    🌸 Happy Durga Puja 🌸
+  </header>
+
+  <!-- Hero image jahan ab aapki image.jpg hai -->
+  <section class="hero">
+    <img src="image.jpg" alt="Durga Puja Image">
+  </section>
+
+  <section class="content">
+    <h2>Shubho Durga Puja 🙏</h2>
+    <p>
+      Durga Puja is a festival of devotion, joy, and togetherness.  
+      On this auspicious occasion, may Maa Durga bless you with strength, prosperity, and happiness.
+    </p>
+
+    <!-- Naam likhne ka option -->
+    <input type="text" id="username" placeholder="✍️ Type Your Name" oninput="showGreeting()">
+    <div class="greeting" id="greeting"></div>
+
+    <!-- Share options -->
+    <div class="share">
+      <h3>📢 Share this with Friends</h3>
+      <button class="btn" onclick="shareWhatsApp()">WhatsApp</button>
+      <button class="btn" onclick="shareFacebook()">Facebook</button>
+      <button class="btn" onclick="shareTwitter()">Twitter</button>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Happy Durga Puja | Made with ❤️
+  </footer>
+
+  <script>
+    function showGreeting() {
+      let name = document.getElementById("username").value.trim();
+      let greetingDiv = document.getElementById("greeting");
+
+      if (name) {
+        greetingDiv.style.display = "block";
+        greetingDiv.innerText = `🌸 Shubho Durga Puja, ${name}! Maa Durga Bless You 🙏✨`;
+      } else {
+        greetingDiv.style.display = "none";
+      }
+    }
+
+    // Share Functions
+    function shareWhatsApp() {
+      let name = document.getElementById("username").value.trim() || "Friend";
+      let url = window.location.href;
+      let msg = `🌸 Happy Durga Puja! 🌸\nShubho Durga Puja, ${name}! Maa Durga Bless You 🙏✨\n${url}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function shareFacebook() {
+      let name = document.getElementById("username").value.trim() || "Friend";
+      let url = window.location.href;
+      let msg = `🌸 Happy Durga Puja! 🌸 Shubho Durga Puja, ${name}! Maa Durga Bless You 🙏✨`;
+      window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}&quote=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function shareTwitter() {
+      let name = document.getElementById("username").value.trim() || "Friend";
+      let url = window.location.href;
+      let msg = `🌸 Happy Durga Puja! 🌸 Shubho Durga Puja, ${name}! Maa Durga Bless You 🙏✨`;
+      window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(msg)}&url=${url}`, '_blank');
+    }
+
+    // ---------------- Fireworks ----------------
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particles = [];
+
+    function random(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    function createFirework(x, y) {
+      let count = 80;
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: x,
+          y: y,
+          speed: random(2, 6),
+          angle: random(0, Math.PI * 2),
+          radius: random(2, 4),
+          alpha: 1
+        });
+      }
+    }
+
+    function startFireworks() {
+      setInterval(() => {
+        let x = random(100, window.innerWidth - 100);
+        let y = random(100, window.innerHeight / 2);
+        createFirework(x, y);
+      }, 1000);
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, i) => {
+        let dx = Math.cos(p.angle) * p.speed;
+        let dy = Math.sin(p.angle) * p.speed;
+        p.x += dx;
+        p.y += dy;
+        p.alpha -= 0.01;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${Math.floor(random(100,255))}, ${Math.floor(random(100,255))}, 0, ${p.alpha})`;
+        ctx.fill();
+
+        if (p.alpha <= 0) particles.splice(i, 1);
+      });
+      requestAnimationFrame(draw);
+    }
+
+    // Page load par fireworks start hoga
+    window.onload = () => {
+      startFireworks();
+      draw();
+    };
+  </script>
+</body>
+</html>
+<script type="text/javascript">
+	atOptions = {
+		'key' : 'd6843c8cfffc8c4c76c5c0bbb9670584',
+		'format' : 'iframe',
+		'height' : 50,
+		'width' : 320,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/d6843c8cfffc8c4c76c5c0bbb9670584/invoke.js"></script>
